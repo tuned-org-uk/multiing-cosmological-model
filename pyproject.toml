@@ -1,0 +1,26 @@
+[project]
+name = "multing-sim"
+version = "0.2.0"
+description = "N-node MULTING (multi-tier Newtonian gravity) simulator with physics checks and ArrowSpace spectral readouts"
+requires-python = ">=3.13"
+dependencies = [
+    "arrowspace>=0.30.0",
+    "numpy>=2.5.5",
+    "scipy>=1.18.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=9.2.0"]
+
+[project.scripts]
+multing-sim = "multing.cli:main"
+
+[tool.uv.build-backend]
+module-name = "multing"
+
+[build-system]
+requires = ["uv_build>=0.13.4,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
