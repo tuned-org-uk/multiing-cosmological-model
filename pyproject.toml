@@ -3,6 +3,8 @@ name = "multing-sim"
 version = "0.2.0"
 description = "N-node MULTING (multi-tier Newtonian gravity) simulator with physics checks and ArrowSpace spectral readouts"
 requires-python = ">=3.13"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
 dependencies = [
     "arrowspace>=0.30.0",
     "numpy>=2.5.5",

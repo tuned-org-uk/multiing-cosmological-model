@@ -11,3 +11,7 @@ uv run python scripts/run_experiments.py
 ```
 
 Python 3.13, uv, no async code.
+
+## Licence
+
+BSD 3-Clause. See `LICENSE`.
