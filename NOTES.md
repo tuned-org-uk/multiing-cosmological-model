@@ -27,3 +27,8 @@ Added (13): exact s^-2, s^-3, s^-4 tier scaling under dilation; predicted sign-c
 - m0 = 6.03e14 Msun is my inversion of the paper's 0.13 gas-fraction tuning, not a value from the paper.
 - The dilation scan keeps velocities fixed, so it is a configuration scan, not a trajectory.
 - Stage B (paper-pair H(z) comparison, accretion, convergence in N) and stage C (data) are not done.
+
+## Stage B follow-up (2026-12-05)
+- Pair runs: `scripts/stage_b_pair_runs.py` -> `results/STAGE_B_PAIR_RUNS.md`.
+- Accretion rule decision: `results/ACCRETION_RULE_DECISION.md` (A comoving baseline, B merger layer, C stress test, D deferred).
+- Network runs and departure test: `scripts/stage_b_network_runs.py` -> `results/STAGE_B_NETWORK.md`. Chronometer fit (stage C) still gated.
