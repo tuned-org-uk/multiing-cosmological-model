@@ -25,6 +25,18 @@ State at 2026-12-05. Delete this file when the steps below are done or moved int
 10. Email to the paper author: draft sent to the owner in chat. Send nothing without an explicit yes.
 
 ## Cautions
-- Eq. 15 of the paper omits a square root. The code uses sqrt(G m / r).
+- Eq. 15 has the square root (author confirmed; page re-checked 2026-12-10). My earlier claim of a missing radical was an extraction error. Corrected in the decision memo.
 - The archive Q is -dH/dt, not s_ddot/s. Both readings are in `results/STAGE_B_AUDIT.md`.
 - Public items (issues, emails) cite public sources only.
+
+## Author reply (received 2026-12-10, as relayed by the owner)
+- Q1: addot_over_a is -dH/dt in the code; all reported numbers reproduce from it. Sec. 2.3 text (s_ddot/s) will be corrected; the identification becomes a postulate of the protocol. The literal s_ddot/s reading fails with the paper's signs but fits if both signs flip.
+- Q2 to Q4, Q6: refit variants. Accretion off, half, double, flipped, own-H rate: chi-squared 15.4 to 15.9 (baseline 15.75). A u = 0 stand-in: 18.05. A 1 percent change in either coupling alone doubles chi-squared.
+- Q5: answered above.
+- Q9: node mass about 6.0e14 solar masses will be stated. Accretion-rate input will be disclosed. Q6 to Q8 stay open.
+- The author asks for our chronometer fit with the archive data and the -dH/dt reading.
+
+## Consequences (to confirm with the owner)
+1. The N-node simulator integrates s_ddot (mechanical reading). The paper's H(z) uses the -dH/dt postulate. The simulator does not test the paper's H(z) claim directly. Decide whether to add a -dH/dt-protocol layer.
+2. The accretion rule has low leverage on chi-squared. The stage B accretion work stays valid for the dynamics question only.
+3. Stage C gate: the author's reply meets the condition "questions 1 to 4 settled". Stage C needs an explicit go from the owner.

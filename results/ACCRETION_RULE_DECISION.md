@@ -1,6 +1,6 @@
 # Decision memo: accretion rule for the N-node network
 
-Date: 2026-12-05. Status: recommendation, not yet confirmed by the project owner.
+Date: 2026-12-05. Status: recommendation. Updated 2026-12-10 with the author's reply (see HANDOVER.md): accretion variants move chi-squared only between 15.4 and 15.9 (baseline 15.75), except the u = 0 stand-in (18.05).
 
 ## Question
 Eq. (6) of the paper gives m dv/dt = F + mdot (u - v). Which velocity u does incoming matter have?
@@ -8,7 +8,7 @@ Eq. (6) of the paper gives m dv/dt = F + mdot (u - v). Which velocity u does inc
 ## Evidence
 1. Paper, Sec. 2.2 and 4.7: u = 0 is only the "special case" (Eq. 5). Smooth, isotropic accretion has u = v, so the term vanishes. Only merger-driven accretion has u != v. https://www.preprints.org/manuscript/202608.0943
 2. Paper Sec. 2.5: the archive term is F_acc = mdot * f_coh * f_merge * v_infall, with f_merge = 0.25 and f_coh = 1/3. The paper flags f_coh and the sign as unproven first-pass choices.
-3. Paper Eq. (15) writes v_infall = G m / r. This has units of velocity squared. The archive code uses sqrt(G M / R) (`code/multing_core.py`, `v_infall`). Treat the sqrt form as intended.
+3. Paper Eq. (15) reads v_infall = sqrt(G m / r) in the posted manuscript (checked 2026-12-10, v2 page). An earlier note here said the radical was missing. That was a text-extraction error on my side. The archive code agrees: `sqrt(G * M / R)`.
 4. Simulations: subhalo infall speed is log-normal and peaks near the host virial velocity (median about 1.15-1.2 V_h, weak mass and redshift dependence). https://arxiv.org/pdf/2008.05710v2
 5. Simulations: halo outskirts join the Hubble flow smoothly; turnaround is at about 2-2.8 R200m, where mean radial velocity relative to the halo is zero. Matter near turnaround is therefore comoving with the node, not at rest in a distant frame. https://arxiv.org/pdf/1401.1216 and https://arxiv.org/html/1912.08216v1
 6. Simulations: infall is anisotropic (about 15% on 500 kpc scales) and follows filaments. https://academic.oup.com/mnras/article/352/2/376/1010322
