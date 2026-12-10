@@ -56,3 +56,15 @@ def test_solver_tolerance_converged():
     a = mod.run(4.0, nsnap=3, rtol=1e-9, atol=1e-9)["rec"][-1]["s"]
     b = mod.run(4.0, nsnap=3, rtol=1e-11, atol=1e-11)["rec"][-1]["s"]
     assert abs(a - b) / b < 1e-7
+
+def test_network_protocol_reduces_to_pair_q():
+    from multing.protocol import q_net, KMS
+    s = 60.0
+    mref = m0_from_gas_fraction()
+    x = np.array([[s/2, 0, 0], [-s/2, 0, 0]]); v = np.zeros((2, 3)); m = np.array([mref, mref])
+    mod = NetworkModel(x, v, m, LAW, "evolving")
+    z, mm, p = mod.state(x, v)
+    q = q_of(p, LAW)[0]
+    f = LAW.G * (mm[0]**2 / s**2 - 2 * LAW.beta1 * q * mm[0] / s**3 + LAW.beta2 * q * q / s**4)
+    expect = -2 * f / mm[0] / s * KMS**2
+    assert np.isclose(q_net(mod, x, v), expect, rtol=1e-9)

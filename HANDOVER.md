@@ -40,3 +40,13 @@ State at 2026-12-05. Delete this file when the steps below are done or moved int
 1. The N-node simulator integrates s_ddot (mechanical reading). The paper's H(z) uses the -dH/dt postulate. The simulator does not test the paper's H(z) claim directly. Decide whether to add a -dH/dt-protocol layer.
 2. The accretion rule has low leverage on chi-squared. The stage B accretion work stays valid for the dynamics question only.
 3. Stage C gate: the author's reply meets the condition "questions 1 to 4 settled". Stage C needs an explicit go from the owner.
+
+## Done 2026-12-10 (owner asked: run 1, 2, 3)
+1. Stage C fit: `scripts/stage_c_fit.py` -> `results/STAGE_C_FIT.md`. Table 2 reproduced with own force code (15.781, 15.752, r 0.9660). Accretion variants refit to 15.47 to 15.95. A single coupling +/-1% gives about 28 to 33; both +1% together gives 15.95, so the fit has one tight direction (a ridge). Against LCDM with free H0 and Om (chi2 16.31, k = 2) MULTING (15.78, k = 2) is a tie: AIC 19.78 against 20.31, BIC 22.77 against 23.31. Fixed Planck LCDM gives 36.95. Literal s_ddot/s reading: paper signs fail; both signs flipped gives 13.9 in a short refit (not global).
+2. Protocol layer on the network: `src/multing/protocol.py`, `scripts/stage_b_protocol.py` -> `results/STAGE_B_PROTOCOL.md`. Protocol gives dH/dt = -Q, mechanics give dH/dt = Q - H^2; they agree only at Q = H^2/2. Gap in the cloud: 1 to 2 km/s/Mpc after 6 Gyr.
+3. Eq. 15 correction comment for issue #2: drafted, awaits an explicit yes.
+
+## Open questions after stage C
+- Which parameters does a fair comparison with LCDM count? The archive also tunes T0 and f_gas.
+- Chronometer covariance is not modelled. Add it before any claim.
+- Flipped-sign mechanical reading fits well. Ask whether a physical story exists (tier 1 attractive, tier 2 repulsive).

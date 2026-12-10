@@ -66,22 +66,28 @@ class NetworkModel:
         p = node_props(m, self.mref, 73.04, z)
         return z, m, p
 
-    def acc(self, x, v):
+    def acc_parts(self, x, v):
+        """(force, smooth-accretion drag, merger term) accelerations, each (n,3)."""
         z, m, p = self.state(x, v)
-        a = force_graph(x, m, q_of(p, self.law), self.law) / m[:, None]
+        a_f = force_graph(x, m, q_of(p, self.law), self.law) / m[:, None]
+        zero = np.zeros_like(a_f)
         if self.variant in ("frozen", "evolving"):
-            return a
+            return a_f, zero, zero
         Hc = cloud_scale(x, v, self.w)[1]
         mr = EXP_M * Hc                        # mdot/m  (1/Gyr)
         if self.variant == "C":
-            return a + mr * (0.0 - v)
-        a = a + mr * (ambient_flow(x, v, m, self.ell) - v)
+            return a_f, mr * (0.0 - v), zero
+        a_s = mr * (ambient_flow(x, v, m, self.ell) - v)
+        a_b = zero
         if self.variant.startswith("A+B"):
             sign = 1.0 if self.variant.endswith("+") else -1.0
             r = x - _w_com(x, self.w); rh = r / np.linalg.norm(r, axis=1)[:, None]
             vinf = np.sqrt(self.law.G * m / p.r)
-            a = a + sign * mr * F_COH * F_MERGE * vinf[:, None] * (-rh)
-        return a
+            a_b = sign * mr * F_COH * F_MERGE * vinf[:, None] * (-rh)
+        return a_f, a_s, a_b
+
+    def acc(self, x, v):
+        return sum(self.acc_parts(x, v))
 
     def rhs(self, t, y):
         n = len(self.w); x = y[:3 * n].reshape(n, 3); v = y[3 * n:].reshape(n, 3)
